@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daze & Dewy — Modern Beauty E-Commerce Storefront
+
+A responsive, editorial beauty e-commerce web application built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. Designed to mirror a modern direct-to-consumer (D2C) skincare and cosmetics shopping experience with clean UI/UX, accessible interactions, and production-grade front-end tooling.
+
+🔗 **Live Demo:** [https://vercel.app](https://vercel.app) _(or `https://sarahnessa.github.io/ecommerce-beauty-app/`)_
+
+---
+
+## Preview
+
+![Daze & Dewy Storefront Preview Video](./public/video-ecommerce-app.mp4)
+
+---
+
+## Key Features
+
+- **Curated Product Discovery:** Browse featured beauty essentials across Skincare, Makeup, Bath & Body, Candles, and Tools with clear merchandising badges (_New_, _Bestseller_, _Exclusive_).
+- **Interactive Shopping Bag:** Slide-over cart drawer with real-time item count updates, quick-add actions, and dynamic progress toward the **\$75+ complimentary shipping** threshold.
+- **Editorial Brand Experience:** Custom typography, mood-based category navigation (_Color Play_, _Slow Down_, _Set the Mood_), and responsive layouts optimized for mobile, tablet, and desktop viewports.
+- **Accessible & Resilient UI:** Semantic HTML structure, keyboard-friendly navigation, and strict TypeScript type safety across components and product data.
+
+---
+
+## Tech Stack & Engineering Tooling
+
+- **Framework:** Next.js (App Router) & React
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS & PostCSS
+- **Testing:** Vitest & Testing Library
+- **Code Quality & CI/CD:** ESLint, Prettier, Husky pre-commit hooks, and GitHub Actions workflows
+
+---
+
+## Architecture & Project Structure
+
+```text
+├── .github/workflows/   # Automated CI checks (linting, type-checking, tests)
+├── .husky/              # Pre-commit hooks enforcing code formatting and lint rules
+├── app/                 # Next.js App Router pages, layouts, and UI components
+├── public/              # Static assets, product imagery, and brand SVGs
+├── vitest.config.ts     # Vitest configuration for unit and component testing
+└── next.config.ts       # Next.js build and deployment settings
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### Installation & Local Development
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com
+   cd ecommerce-beauty-app
+   ```
+
+2. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables (if applicable):**
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Running Tests & Quality Checks
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Run unit and component tests with Vitest
+npm run test
+
+# Run ESLint
+npm run lint
+
+# Build for production
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Future Enhancements
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [ ] Persist shopping bag state across sessions via `localStorage`
+- [ ] Add live category filtering and sorting (by price, bestseller, and skin concern)
+- [ ] Integrate product detail modals with ingredient lists and usage rituals
+- [ ] Connect checkout flow to Stripe test mode
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Sarah Nessa** — Front-End Developer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@sarahnessa](https://github.com)
+- Email: sarahnessaa@gmail.com
