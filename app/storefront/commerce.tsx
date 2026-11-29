@@ -45,6 +45,8 @@ export function CartDrawer({
       <aside
         className={`cart-drawer ${open ? 'open' : ''}`}
         aria-label="Shopping bag"
+        role="dialog"
+        aria-modal="true"
       >
         <div className="cart-header">
           <div>

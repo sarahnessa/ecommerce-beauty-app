@@ -309,7 +309,7 @@ describe('storefront accessibility and keyboard interactions', () => {
     await user.click(
       screen.getByRole('button', { name: 'Add to bag · $84.00' })
     );
-    const cart = screen.getByRole('complementary', { name: 'Shopping bag' });
+    const cart = screen.getByRole('dialog', { name: 'Shopping bag' });
     expect(
       within(cart).getByRole('heading', { name: 'Daily Cloud Cream' })
     ).toBeTruthy();
@@ -488,7 +488,7 @@ describe('storefront accessibility and keyboard interactions', () => {
     expect(menuToggle.getAttribute('aria-expanded')).toBe('false');
 
     await user.click(await screen.findByRole('button', { name: 'Open bag' }));
-    const cart = screen.getByRole('complementary', { name: 'Shopping bag' });
+    const cart = screen.getByRole('dialog', { name: 'Shopping bag' });
     expect(cart.className).toContain('open');
     await user.keyboard('{Escape}');
     expect(cart.className).not.toContain('open');

@@ -26,7 +26,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 - **Framework:** Next.js (App Router) & React
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS & PostCSS
-- **Testing:** Vitest & Testing Library
+- **Testing:** Vitest (unit/components) & Playwright (Multi-Browser E2E across Chromium, Firefox, WebKit, and Mobile Viewports)
 - **Code Quality & CI/CD:** ESLint, Prettier, Husky pre-commit hooks, and GitHub Actions workflows
 
 ---
@@ -37,6 +37,8 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 ├── .github/workflows/   # Automated CI checks (linting, type-checking, tests)
 ├── .husky/              # Pre-commit hooks enforcing code formatting and lint rules
 ├── app/                 # Next.js App Router pages, layouts, and UI components
+├── e2e/                 # Playwright multi-browser test suites
+├── playwright.config.ts # Cross-browser & mobile Playwright setup
 ├── public/              # Static assets, product imagery, and brand SVGs
 ├── vitest.config.ts     # Vitest configuration for unit and component testing
 └── next.config.ts       # Next.js build and deployment settings
@@ -90,6 +92,12 @@ npm run lint
 
 # Build for production
 npm run build
+
+# Multi-browser E2E tests (Chromium, Firefox, WebKit, Mobile)
+npx playwright test
+
+# Interactive Playwright UI mode
+npx playwright test --ui
 ```
 
 ---

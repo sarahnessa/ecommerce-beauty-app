@@ -681,7 +681,7 @@ export function Home({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30% 0px' }
+      { threshold: 0 }
     );
 
     observer.observe(section);
@@ -696,7 +696,7 @@ export function Home({
           width={1600}
           height={1067}
           sizes="100vw"
-          loading="eager"
+          priority
           src="https://images.squarespace-cdn.com/content/v1/546e7120e4b0f42617a4c8b4/1594843139074-CY32GUHYGQBJ1B9R2PFL/San%2BAntonio%2BSenior%2BPhotographer%2B3A9647.jpg"
           alt="Young woman resting among sunflowers in warm daylight"
         />
