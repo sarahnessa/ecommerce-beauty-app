@@ -2,7 +2,7 @@
 
 A responsive, editorial beauty e-commerce web application built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. Designed to mirror a modern direct-to-consumer (D2C) skincare and cosmetics shopping experience with clean UI/UX, accessible interactions, and production-grade front-end tooling.
 
-🔗 **Live Demo:** [https://vercel.app](https://vercel.app) _(or `https://sarahnessa.github.io/ecommerce-beauty-app/`)_
+🔗 **Live Demo:** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app) Password: "MySecret123" _(or `https://sarahnessa.github.io/ecommerce-beauty-app/`)_
 
 ---
 
