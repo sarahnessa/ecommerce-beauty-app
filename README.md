@@ -8,13 +8,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 
 ## Preview
 
-<table>
-  <tr>
-    <td width="35%">
-      https://github.com/user-attachments/assets/af8969dd-ea8d-460e-9e22-f8c8b2c5579e
-   </td>
-  </tr>
-</table>
+https://github.com/user-attachments/assets/af8969dd-ea8d-460e-9e22-f8c8b2c5579e
 
 ---
 
