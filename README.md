@@ -8,7 +8,13 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 
 ## Preview
 
-<video src="./public/video-ecommerce-app.mp4" controls width="35%"></video>
+<table>
+  <tr>
+    <td width="35%">
+      https://github.com/user-attachments/assets/af8969dd-ea8d-460e-9e22-f8c8b2c5579e
+   </td>
+  </tr>
+</table>
 
 ---
 
