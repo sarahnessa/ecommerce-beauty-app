@@ -8,7 +8,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 
 ## Preview
 
-![Daze & Dewy Storefront Preview Video](./public/video-ecommerce-app.mp4)
+<video src="./public/video-ecommerce-app.mp4" controls width="35%"></video>
 
 ---
 
