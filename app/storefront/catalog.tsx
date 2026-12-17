@@ -691,36 +691,55 @@ export function Home({
   return (
     <main>
       <section className="hero">
-        <Image
-          className="hero-image w-full h-auto"
-          width={1600}
-          height={1067}
-          sizes="100vw"
-          priority
-          src="https://images.squarespace-cdn.com/content/v1/546e7120e4b0f42617a4c8b4/1594843139074-CY32GUHYGQBJ1B9R2PFL/San%2BAntonio%2BSenior%2BPhotographer%2B3A9647.jpg"
-          alt="Young woman resting among sunflowers in warm daylight"
-        />
-        <div className="hero-wash" />
         <div className="hero-content">
           <Heading as="page" className="hero-title">
             Find your
             <br />
-            everyday radiance.
+            everyday <em>radiance.</em>
           </Heading>
           <p className="hero-copy">
             A thoughtful edit of beauty essentials, expressive color, and
             sensory rituals from brands we believe in.
           </p>
           <NavLink page="shop" onNavigate={onNavigate} className="primary-link">
-            Shop the collection <Icon name="arrow" size={18} />
+            Get the radiance <Icon name="arrow" size={18} />
           </NavLink>
         </div>
-        <div className="hero-stamp">
-          <span>CURATED</span>
-          <span className="stamp-flower">
-            <Icon name="flower" size={26} />
-          </span>
-          <span>FOR YOU</span>
+        <div className="hero-visual">
+          <span className="hero-orbit hero-orbit-top" aria-hidden="true" />
+          <span className="hero-orbit hero-orbit-bottom" aria-hidden="true" />
+
+          <svg
+            className="hero-sunburst"
+            viewBox="0 0 180 180"
+            aria-hidden="true"
+          >
+            <path
+              vectorEffect="non-scaling-stroke"
+              d="M51.8 87.3L13.3 76.3M55.0 79.1L22.9 62.8M59.8 71.7L36.9 53.8M30.6 48.9L6.2 29.8M65.8 65.3L44.8 41.1M73.0 60.2L57.5 33.3M53.5 26.4L44.0 9.9M81.0 56.5L66.4 14.0M89.6 54.4L85.3 23.7M98.4 54.1L100.6 13.1M107.1 55.4L114.4 26.3M116.3 18.5L122.1 -4.8M115.4 58.3L130.7 25.7M123.0 62.8L141.3 37.7M146.0 31.2L158.9 13.4M129.6 68.6L162.6 37.9M135.0 75.6L160.5 59.7M167.2 55.5L185.0 44.4M138.9 83.5L178.2 68.5M141.3 92.0L170.8 86.8M178.7 85.4L198.4 81.9M142.0 100.8L182.0 101.5M141.0 109.6L169.4 115.6M177.2 117.3L195.8 121.2M138.3 118.0L175.2 133.6M134.1 125.7L157.3 141.4M128.5 132.5L155.4 159.4M121.7 138.1L136.3 159.7"
+            />
+          </svg>
+          <Image
+            className="hero-image"
+            width={1600}
+            height={1067}
+            sizes="(max-width: 840px) 90vw, 42vw"
+            priority
+            src="https://images.squarespace-cdn.com/content/v1/546e7120e4b0f42617a4c8b4/1594843139074-CY32GUHYGQBJ1B9R2PFL/San%2BAntonio%2BSenior%2BPhotographer%2B3A9647.jpg"
+            alt="Young woman resting among sunflowers in warm daylight"
+          />
+          <div className="hero-stamp">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <path d="M80 5c7 0 10 8 17 9s13-5 20-2 6 11 12 16 14 3 19 9 0 13 3 20 10 10 10 17-8 10-9 17 5 13 2 20-11 6-16 12-3 14-9 19-13 0-20 3-10 10-17 10-10-8-17-9-13 5-20 2-6-11-12-16-14-3-19-9 0-13-3-20-10-10-10-17 8-10 9-17-5-13-2-20 11-6 16-12 3-14 9-19 13 0 20-3S73 5 80 5Z" />
+            </svg>
+            <span className="hero-stamp-spark">✦</span>
+            <span>
+              CURATED
+              <br />
+              FOR YOU
+            </span>
+            <span className="hero-stamp-spark">✦</span>
+          </div>
         </div>
       </section>
 
