@@ -470,7 +470,7 @@ textarea {
 }
 
 .hero-title em {
-  color: var(--raspberry-sorbet);
+  color: var(--berry-pop-label);
   font-family: var(--display);
   font-weight: 500;
 }
@@ -488,9 +488,9 @@ textarea {
 }
 
 .hero .primary-link {
-  border-color: var(--raspberry-sorbet);
-  background: var(--raspberry-sorbet);
-  color: var(--raspberry-sorbet-label);
+  border-color: var(--berry-pop-label);
+  background: var(--berry-pop-label);
+  color: var(--coconut-milk);
   letter-spacing: 0.06em;
 }
 
@@ -581,7 +581,7 @@ textarea {
   bottom: -28%;
   width: clamp(300px, 42vw, 460px);
   aspect-ratio: 1;
-  background: var(--fresh-lavender);
+  background: var(--pineapple-soda);
   z-index: 1;
 }
 
