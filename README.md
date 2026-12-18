@@ -8,7 +8,8 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 
 ## Preview
 
-https://github.com/user-attachments/assets/af8969dd-ea8d-460e-9e22-f8c8b2c5579e
+<img width="500" height="295" alt="daze-and-dewy-resized" src="https://github.com/user-attachments/assets/7b6a73ec-5960-4a29-8e57-b40315daa2f5" />
+
 
 ---
 
