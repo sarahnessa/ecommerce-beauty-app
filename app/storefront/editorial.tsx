@@ -3,7 +3,9 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Action, Heading, Icon, NavLink } from './shared';
-import { aboutImg, skincareProductImg } from './shared';
+
+import aboutImg from '../../public/about-image.jpg';
+import skincareProductImg from '../../public/products/skincare.svg';
 
 export function BlogPage({
   onNavigate,

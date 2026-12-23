@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { FormEvent } from 'react';
 import {
@@ -15,20 +16,42 @@ import type {
   Product,
   ShippingMethod,
 } from './storefront/shared';
-import {
-  AboutPage,
-  BlogPage,
-  ContactPage,
-  Footer,
-  PolicyPage,
-} from './storefront/editorial';
-import { Header, Home, ProductPage, ShopPage } from './storefront/catalog';
-import {
-  CartDrawer,
-  CheckoutPage,
-  PaymentPage,
-  OrderConfirmationPage,
-} from './storefront/commerce';
+import { Footer } from './storefront/editorial';
+import { Header, Home } from './storefront/catalog';
+
+const AboutPage = dynamic(() =>
+  import('./storefront/editorial').then((m) => m.AboutPage)
+);
+const BlogPage = dynamic(() =>
+  import('./storefront/editorial').then((m) => m.BlogPage)
+);
+const ContactPage = dynamic(() =>
+  import('./storefront/editorial').then((m) => m.ContactPage)
+);
+const PolicyPage = dynamic(() =>
+  import('./storefront/editorial').then((m) => m.PolicyPage)
+);
+
+const ShopPage = dynamic(() =>
+  import('./storefront/catalog').then((m) => m.ShopPage)
+);
+const ProductPage = dynamic(() =>
+  import('./storefront/catalog').then((m) => m.ProductPage)
+);
+
+const CartDrawer = dynamic(
+  () => import('./storefront/commerce').then((m) => m.CartDrawer),
+  { ssr: false }
+);
+const CheckoutPage = dynamic(() =>
+  import('./storefront/commerce').then((m) => m.CheckoutPage)
+);
+const PaymentPage = dynamic(() =>
+  import('./storefront/commerce').then((m) => m.PaymentPage)
+);
+const OrderConfirmationPage = dynamic(() =>
+  import('./storefront/commerce').then((m) => m.OrderConfirmationPage)
+);
 
 export default function App() {
   const isVercelEnv =
@@ -303,16 +326,18 @@ export default function App() {
       />
       {content}
       <Footer onNavigate={navigate} />
-      <CartDrawer
-        items={cart}
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        onQuantity={changeQuantity}
-        onCheckout={() => {
-          setCartOpen(false);
-          navigate('checkout');
-        }}
-      />
+      {cartOpen && (
+        <CartDrawer
+          items={cart}
+          open={cartOpen}
+          onClose={() => setCartOpen(false)}
+          onQuantity={changeQuantity}
+          onCheckout={() => {
+            setCartOpen(false);
+            navigate('checkout');
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -1,13 +1,15 @@
 'use client';
 import type { ReactNode } from 'react';
-import aboutImg from '../../public/about-image.jpg';
-import bodyProductImg from '../../public/products/body.svg';
-import candleProductImg from '../../public/products/candle.svg';
-import makeupProductImg from '../../public/products/makeup.svg';
-import serumProductImg from '../../public/products/serum.svg';
-import skincareProductImg from '../../public/products/skincare.svg';
-import toolProductImg from '../../public/products/tool.svg';
-export { skincareProductImg };
+
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith('/')) return path;
+  if (!BASE_PATH) return path;
+
+  const normalized = path.replace(new RegExp(`^(?:${BASE_PATH})+`), '');
+  return `${BASE_PATH}${normalized.startsWith('/') ? normalized : `/${normalized}`}`;
+}
 
 export type Product = {
   id: number;
@@ -40,7 +42,7 @@ export const products: Product[] = [
     category: 'Skincare',
     price: 42,
     badge: 'New',
-    image: skincareProductImg,
+    image: '/products/skincare.svg',
   },
   {
     id: 2,
@@ -49,7 +51,7 @@ export const products: Product[] = [
     category: 'Makeup',
     price: 28,
     badge: 'Bestseller',
-    image: makeupProductImg,
+    image: '/products/makeup.svg',
   },
   {
     id: 3,
@@ -57,7 +59,7 @@ export const products: Product[] = [
     brand: 'Daze & Dewy',
     category: 'Skincare',
     price: 58,
-    image: serumProductImg,
+    image: '/products/serum.svg',
   },
   {
     id: 4,
@@ -66,7 +68,7 @@ export const products: Product[] = [
     category: 'Bath & Body',
     price: 64,
     badge: 'Exclusive',
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 5,
@@ -75,7 +77,7 @@ export const products: Product[] = [
     category: 'Candles',
     price: 46,
     badge: 'New',
-    image: candleProductImg,
+    image: '/products/candle.svg',
   },
   {
     id: 6,
@@ -84,7 +86,7 @@ export const products: Product[] = [
     category: 'Skincare',
     price: 39,
     badge: 'New',
-    image: skincareProductImg,
+    image: '/products/skincare.svg',
   },
   {
     id: 7,
@@ -92,7 +94,7 @@ export const products: Product[] = [
     brand: 'Studio Form',
     category: 'Makeup',
     price: 36,
-    image: makeupProductImg,
+    image: '/products/makeup.svg',
   },
   {
     id: 8,
@@ -100,7 +102,7 @@ export const products: Product[] = [
     brand: 'Daze & Dewy',
     category: 'Tools',
     price: 32,
-    image: toolProductImg,
+    image: '/products/tool.svg',
   },
   {
     id: 9,
@@ -109,7 +111,7 @@ export const products: Product[] = [
     category: 'Bath & Body',
     price: 36,
     badge: 'Bestseller',
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 10,
@@ -117,7 +119,7 @@ export const products: Product[] = [
     brand: 'Soft Ritual',
     category: 'Bath & Body',
     price: 38,
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 11,
@@ -126,7 +128,7 @@ export const products: Product[] = [
     category: 'Bath & Body',
     price: 24,
     badge: 'New',
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 12,
@@ -134,7 +136,7 @@ export const products: Product[] = [
     brand: 'Soft Ritual',
     category: 'Bath & Body',
     price: 42,
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 13,
@@ -142,7 +144,7 @@ export const products: Product[] = [
     brand: 'Bonbon Bloom',
     category: 'Skincare',
     price: 22,
-    image: skincareProductImg,
+    image: '/products/skincare.svg',
   },
   {
     id: 14,
@@ -151,7 +153,7 @@ export const products: Product[] = [
     category: 'Bath & Body',
     price: 32,
     badge: 'Exclusive',
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 15,
@@ -160,7 +162,7 @@ export const products: Product[] = [
     category: 'Skincare',
     price: 28,
     badge: 'Bestseller',
-    image: skincareProductImg,
+    image: '/products/skincare.svg',
   },
   {
     id: 16,
@@ -168,7 +170,7 @@ export const products: Product[] = [
     brand: 'Soft Ritual',
     category: 'Bath & Body',
     price: 18,
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 17,
@@ -177,7 +179,7 @@ export const products: Product[] = [
     category: 'Bath & Body',
     price: 38,
     badge: 'New',
-    image: serumProductImg,
+    image: '/products/serum.svg',
   },
   {
     id: 18,
@@ -185,7 +187,7 @@ export const products: Product[] = [
     brand: 'Soft Ritual',
     category: 'Bath & Body',
     price: 26,
-    image: bodyProductImg,
+    image: '/products/body.svg',
   },
   {
     id: 19,
@@ -193,7 +195,7 @@ export const products: Product[] = [
     brand: 'Wick & Wonder',
     category: 'Candles',
     price: 34,
-    image: candleProductImg,
+    image: '/products/candle.svg',
   },
   {
     id: 20,
@@ -202,7 +204,7 @@ export const products: Product[] = [
     category: 'Candles',
     price: 58,
     badge: 'Exclusive',
-    image: candleProductImg,
+    image: '/products/candle.svg',
   },
 ];
 
@@ -375,5 +377,3 @@ export function Heading({
   if (level === 2) return <h2 className={className}>{children}</h2>;
   return <h3 className={className}>{children}</h3>;
 }
-
-export { aboutImg };

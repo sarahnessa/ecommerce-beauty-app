@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { Action, Heading, Icon, NavLink } from './shared';
+import { Action, Heading, Icon, NavLink, withBasePath } from './shared';
 import type { Product } from './shared';
 import { categories, marqueePhrases, products } from './shared';
 
@@ -122,7 +122,11 @@ export function Header({
             >
               <Icon name={searchOpen ? 'close' : 'search'} size={18} />
             </Action>
-            <form className="header-search-form" onSubmit={submitSearch}>
+            <form
+              className="header-search-form"
+              onSubmit={submitSearch}
+              inert={!searchOpen}
+            >
               <input
                 ref={searchInputRef}
                 name="search_input"
@@ -291,11 +295,12 @@ function ProductCard({
           className="product-card-link"
         >
           <Image
-            src={product.image}
+            src={withBasePath(product.image)}
             width={900}
             height={900}
             alt={product.name}
             className="product-image"
+            loading="eager"
           />
           {product.badge && (
             <span className={`product-badge ${product.badge.toLowerCase()}`}>
@@ -483,8 +488,9 @@ export function ProductPage({
                 <Image
                   width={900}
                   height={900}
-                  src={product.image}
+                  src={withBasePath(product.image)}
                   alt={product.name}
+                  loading="eager"
                 />
                 {activeGalleryView === 'main' && product.badge && (
                   <span
@@ -508,8 +514,9 @@ export function ProductPage({
             <Image
               width={900}
               height={900}
-              src={product.image}
+              src={withBasePath(product.image)}
               alt={`${product.name}, close-up`}
+              loading="eager"
             />
           </button>
           <button
@@ -721,8 +728,8 @@ export function Home({
           </svg>
           <Image
             className="hero-image"
-            width={1600}
-            height={1067}
+            width={1080}
+            height={1040}
             sizes="(max-width: 840px) 90vw, 42vw"
             priority
             src="https://images.squarespace-cdn.com/content/v1/546e7120e4b0f42617a4c8b4/1594843139074-CY32GUHYGQBJ1B9R2PFL/San%2BAntonio%2BSenior%2BPhotographer%2B3A9647.jpg"

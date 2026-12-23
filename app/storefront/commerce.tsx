@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { Action, Heading, Icon, NavLink } from './shared';
+import { Action, Heading, Icon, NavLink, withBasePath } from './shared';
 import type { CartItem, OrderDetails, Product, ShippingMethod } from './shared';
 import { getShippingCost, products } from './shared';
 
@@ -89,8 +89,9 @@ export function CartDrawer({
                   <Image
                     width={900}
                     height={900}
-                    src={item.image}
+                    src={withBasePath(item.image)}
                     alt={item.name}
+                    loading="eager"
                   />
                   <div>
                     <p className="eyebrow">{item.brand}</p>
@@ -297,7 +298,13 @@ export function CheckoutPage({
           {items.length ? (
             items.map((item) => (
               <div className="checkout-summary-item" key={item.id}>
-                <Image width={900} height={900} src={item.image} alt="" />
+                <Image
+                  width={900}
+                  height={900}
+                  src={withBasePath(item.image)}
+                  alt=""
+                  loading="eager"
+                />
                 <div>
                   <strong>{item.name}</strong>
                   <span>
@@ -329,7 +336,13 @@ export function CheckoutPage({
               <Heading as="subsection">You might love</Heading>
               {suggestions.map((product) => (
                 <article className="checkout-suggestion" key={product.id}>
-                  <Image src={product.image} width={900} height={900} alt="" />
+                  <Image
+                    src={withBasePath(product.image)}
+                    width={900}
+                    height={900}
+                    alt=""
+                    loading="eager"
+                  />
                   <div>
                     <strong>{product.name}</strong>
                     <span>${product.price.toFixed(2)}</span>
@@ -446,7 +459,13 @@ export function PaymentPage({
           </p>
           {items.map((item) => (
             <div className="checkout-summary-item" key={item.id}>
-              <Image width={900} height={900} src={item.image} alt="" />
+              <Image
+                width={900}
+                height={900}
+                src={withBasePath(item.image)}
+                alt=""
+                loading="eager"
+              />
               <div>
                 <strong>{item.name}</strong>
                 <span>

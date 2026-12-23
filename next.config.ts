@@ -9,9 +9,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // Only apply prefixes when explicitly targeting GitHub Pages
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? repoName : '',
+  },
   basePath: isGitHubPages ? repoName : '',
   assetPrefix: isGitHubPages ? `${repoName}/` : '',
+  trailingSlash: true,
 };
 
 export default nextConfig;

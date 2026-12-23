@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 /* Global tokens */
@@ -7,7 +6,7 @@
   --pineapple-soda: #ffe485;
   --berry-pop: #f698db;
   --palm-leaf: #e1eeaf;
-  --cherry-blossom: #ffd5e4;
+  --cherry-blossom: #f2bfd2;
   --pool-day: #92d1ff;
   --lemonade-stand: #ffd05a;
   --blue-lagoon: #afdfef;
@@ -19,7 +18,7 @@
   --oat-milk: #e7ddd1;
   --almond-cream: #dfd2c3;
 
-  --raspberry-sorbet: #f72967;
+  --raspberry-sorbet: #be204f;
   --splish-splash: #46c6d7;
   --fresh-lavender: #bcacdd;
   --berry-pop-label: #c60036;
@@ -30,8 +29,8 @@
   --lavender-label: #2b1e4d;
   --splish-label: #122c65;
   --line: rgba(53, 18, 118, 0.22);
-  --sans: 'DM Sans', Arial, sans-serif;
-  --display: 'Playfair Display', Georgia, serif;
+  --sans: var(--font-sans), Arial, sans-serif;
+  --display: var(--font-display), Georgia, serif;
 }
 
 /* Reset and base elements */
@@ -236,9 +235,10 @@ textarea {
 .announcement {
   padding: 9px 24px;
   background: var(--pineapple-soda);
-  color: var(--pineapple-label);
+  color: #2b1e4d;
   text-align: center;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -1543,7 +1543,6 @@ textarea {
 
 .values-grid p {
   max-width: 300px;
-  max-width: 260px;
   margin: 0;
   font-size: 15px;
 }
@@ -3176,6 +3175,7 @@ textarea {
   align-items: center;
   margin-top: 30px;
   border-bottom: 1px solid rgba(241, 235, 228, 0.5);
+  min-height: 48px;
 }
 
 .email-field input {
@@ -3192,6 +3192,11 @@ textarea {
 
 .email-field button {
   vertical-align: top;
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .email-field input::placeholder {
@@ -3275,9 +3280,13 @@ textarea {
 .footer-legal {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   text-transform: uppercase;
   font-weight: 700;
+}
+
+.footer-legal a {
+  padding: 10px auto;
 }
 
 .footer-legal a:hover {
@@ -3344,6 +3353,7 @@ textarea {
 
   .hero-image {
     border-radius: 24px;
+    width: calc(100vw - 56px);
   }
 
   .hero-stamp {
@@ -3393,10 +3403,6 @@ textarea {
 
   .product-meta {
     gap: 4px;
-  }
-
-  .product-meta > span {
-    font-size: 14px;
   }
 
   .quick-add {
@@ -3604,7 +3610,6 @@ textarea {
 
   .site-header {
     padding: 0 18px;
-    grid-template-columns: 1fr auto 1fr;
     padding-inline: 16px;
   }
 
@@ -3745,6 +3750,41 @@ textarea {
   }
 }
 
+/* Responsive rules: min-width 901px */
+
+@media (min-width: 901px) {
+  .search-control {
+  }
+  .header-search-form {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: right center;
+    width: clamp(140px, 18vw, 230px);
+    margin-left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 240ms ease,
+      opacity 180ms ease;
+  }
+  .search-control.is-open .header-search-form {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-right > a,
+  .bag-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-header:has(.search-control.is-open) .nav-right > a {
+    display: none;
+  }
+}
+
 /* Responsive rules: max-width 900px */
 
 @media (max-width: 900px) {
@@ -3849,6 +3889,7 @@ textarea {
   .hero-image {
     top: 0;
     left: 0;
+    width: min(90vw, 500px), 590px;
   }
 
   .hero-orbit-top {
@@ -3943,9 +3984,7 @@ textarea {
     display: none;
   }
   .site-header {
-    grid-template-columns: 1fr auto 1fr;
     height: 66px;
-    grid-template-columns: 1fr auto 1fr;
   }
 
   .site-header > .wordmark {
