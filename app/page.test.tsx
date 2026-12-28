@@ -194,7 +194,7 @@ describe('storefront accessibility and keyboard interactions', () => {
 
     await user.keyboard('{Escape}');
     await user.click(await screen.findByRole('button', { name: 'Open bag' }));
-    expect(screen.getByText('Your bag is waiting.')).toBeTruthy();
+    expect(await screen.findByText('Your bag is waiting.')).toBeTruthy();
   });
 
   it('renders two matching groups for the continuous Home marquee', async () => {

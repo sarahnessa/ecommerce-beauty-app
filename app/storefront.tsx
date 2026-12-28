@@ -105,16 +105,20 @@ export default function App() {
 
   if (isVercelEnv && !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-stone-50 flex items-center justify-center p-4 font-sans text-stone-800">
-        <div className="w-full max-w-md bg-white border border-stone-200 rounded-2xl p-8 shadow-sm text-center">
-          <div className="flex justify-center text-stone-700 mb-4">
-            <Icon name="flower" size={40} />
+      <div className="min-h-screen bg-[var(--vanilla-bean)] flex items-center justify-center p-4 font-[family-name:var(--sans)] text-[var(--lavender-label)]">
+        <div className="w-full max-w-md bg-[var(--coconut-milk)]/70 backdrop-blur-sm border border-[var(--line)] rounded-2xl p-8 sm:p-10 shadow-sm text-center">
+          {/* Soft pastel icon accent */}
+          <div className="flex justify-center mb-5">
+            <div className="w-14 h-14 rounded-full bg-[var(--cherry-blossom)]/40 border border-[var(--line)] flex items-center justify-center text-[var(--lavender-label)]">
+              <Icon name="flower" size={32} />
+            </div>
           </div>
 
-          <h1 className="text-2xl font-serif tracking-wide mb-2">
-            Shopify Beauty
+          <h1 className="text-3xl font-[family-name:var(--display)] tracking-wide text-[var(--lavender-label)] mb-2 pb-5">
+            Daze & Dewy
           </h1>
-          <p className="text-sm text-stone-500 mb-6">
+
+          <p className="text-sm text-[var(--lavender-label)]/70 leading-relaxed mb-7 max-w-xs mx-auto">
             This preview project is private. Enter the security password to view
             the storefront content.
           </p>
@@ -129,6 +133,7 @@ export default function App() {
                 type="password"
                 placeholder="Enter password"
                 value={passwordInput}
+                autoComplete="current-password"
                 onChange={(e) => {
                   setPasswordInput(e.target.value);
                   setErrorMessage('');
@@ -137,7 +142,7 @@ export default function App() {
                   errorMessage ? 'preview-password-error' : undefined
                 }
                 aria-invalid={errorMessage ? true : undefined}
-                className="w-full px-4 py-3 border border-stone-300 rounded-lg text-sm bg-stone-50 placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-600 focus:border-stone-600 transition-all text-center"
+                className="w-full px-4 py-3 border border-[var(--line)] rounded-xl text-sm bg-[var(--vanilla-bean)] text-[var(--lavender-label)] placeholder-[var(--lavender-label)]/45 focus:outline-none focus:ring-2 focus:ring-[var(--fresh-lavender)] focus:border-transparent transition-all text-center"
               />
             </div>
 
@@ -145,7 +150,7 @@ export default function App() {
               <p
                 id="preview-password-error"
                 role="alert"
-                className="text-xs text-rose-600 font-medium"
+                className="text-xs text-[var(--raspberry-sorbet)] font-medium"
               >
                 {errorMessage}
               </p>
@@ -153,13 +158,13 @@ export default function App() {
 
             <button
               type="submit"
-              className="w-full bg-stone-900 text-white py-3 rounded-lg text-sm font-medium hover:bg-stone-800 active:bg-stone-950 transition-colors tracking-wide"
+              className="w-full bg-[var(--fresh-lavender)] text-[var(--lavender-label)] border border-[var(--line)] py-3 rounded-xl text-sm font-medium hover:bg-[var(--cherry-blossom)]/80 active:scale-[0.99] transition-all tracking-wide cursor-pointer"
             >
               Access Storefront
             </button>
           </form>
 
-          <div className="mt-8 pt-4 border-t border-stone-100 text-[10px] text-stone-400 tracking-wider uppercase">
+          <div className="mt-8 pt-4 border-t border-[var(--line)] text-[10px] text-[var(--lavender-label)]/50 tracking-widest uppercase">
             Protected Preview Environment
           </div>
         </div>
@@ -326,18 +331,16 @@ export default function App() {
       />
       {content}
       <Footer onNavigate={navigate} />
-      {cartOpen && (
-        <CartDrawer
-          items={cart}
-          open={cartOpen}
-          onClose={() => setCartOpen(false)}
-          onQuantity={changeQuantity}
-          onCheckout={() => {
-            setCartOpen(false);
-            navigate('checkout');
-          }}
-        />
-      )}
+      <CartDrawer
+        items={cart}
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        onQuantity={changeQuantity}
+        onCheckout={() => {
+          setCartOpen(false);
+          navigate('checkout');
+        }}
+      />
     </div>
   );
 }

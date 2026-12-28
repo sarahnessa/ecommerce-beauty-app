@@ -47,6 +47,7 @@ export function CartDrawer({
         aria-label="Shopping bag"
         role="dialog"
         aria-modal="true"
+        inert={!open}
       >
         <div className="cart-header">
           <div>
