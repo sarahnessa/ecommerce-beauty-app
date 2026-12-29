@@ -4,7 +4,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 
 🔗 **Live Demo:**
 
-**Vercel with Password Gate:** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app) | Password: "MySecret123"
+**Vercel (password-gated):** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app) | Password: "MySecret123"
 
 **GitHub Pages:** [https://sarahnessa.github.io/ecommerce-beauty-app/](https://sarahnessa.github.io/ecommerce-beauty-app/)
 
@@ -22,7 +22,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 - **Interactive Shopping Bag:** Slide-over cart drawer with real-time item count updates, quick-add actions, and dynamic progress toward the **\$75+ complimentary shipping** threshold.
 - **Editorial Brand Experience:** Custom typography, mood-based category navigation (_Color Play_, _Slow Down_, _Set the Mood_), and responsive layouts optimized for mobile, tablet, and desktop viewports.
 - **Accessible & Resilient UI:** Semantic HTML structure, keyboard-friendly navigation, and strict TypeScript type safety across components and product data.
-  -- **Newsletter Confirmation Flow:** Footer email sign-up triggers an editorial HTML confirmation via EmailJS, with graceful demo/fallback handling when env vars are omitted.
+- **Newsletter Confirmation Flow:** Footer email sign-up triggers an editorial HTML confirmation via EmailJS, with graceful demo/fallback handling when env vars are omitted.
 
 ---
 
@@ -116,6 +116,12 @@ npx playwright test --ui
 - [x] Add Footer newsletter confirmation emails via EmailJS
 
 ---
+
+## Links
+
+- **Vercel Demo (password-gated):** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app)
+- **GitHub Pages Demo:** [https://sarahnessa.github.io/ecommerce-beauty-app/](https://sarahnessa.github.io/ecommerce-beauty-app/)
+- **Repository:** [https://github.com/sarahnessa/ecommerce-beauty-app](https://github.com/sarahnessa/ecommerce-beauty-app)
 
 ## Author
 
