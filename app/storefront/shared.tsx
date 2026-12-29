@@ -317,6 +317,7 @@ export function Action({
   type = 'button',
   ariaLabel,
   ariaExpanded,
+  disabled = false,
 }: {
   children: ReactNode;
   className?: string;
@@ -324,6 +325,7 @@ export function Action({
   type?: 'button' | 'submit';
   ariaLabel?: string;
   ariaExpanded?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <button
@@ -332,6 +334,7 @@ export function Action({
       onClick={onClick}
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}
+      disabled={disabled}
     >
       {children}
     </button>

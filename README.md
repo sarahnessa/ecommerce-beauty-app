@@ -2,20 +2,17 @@
 
 A responsive, editorial beauty e-commerce web application built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. Designed to mirror a modern direct-to-consumer (D2C) skincare and cosmetics shopping experience with clean UI/UX, accessible interactions, and production-grade front-end tooling.
 
-🔗 **Live Demo:** 
+🔗 **Live Demo:**
 
-**Vercel with Password Gate:** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app)  |  Password: "MySecret123"
+**Vercel with Password Gate:** [https://ecommerce-beauty-app.vercel.app](https://ecommerce-beauty-app.vercel.app) | Password: "MySecret123"
 
-**GitHub Pages:** [https://sarahnessa.github.io/ecommerce-beauty-app/](https://sarahnessa.github.io/spa-web-app/)
+**GitHub Pages:** [https://sarahnessa.github.io/ecommerce-beauty-app/](https://sarahnessa.github.io/ecommerce-beauty-app/)
 
 ---
 
 ## Preview
 
-
 <img width="500" height="295" alt="daze-and-dewy-resized" src="https://github.com/user-attachments/assets/7b6a73ec-5960-4a29-8e57-b40315daa2f5" />
-
-
 
 ---
 
@@ -25,6 +22,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 - **Interactive Shopping Bag:** Slide-over cart drawer with real-time item count updates, quick-add actions, and dynamic progress toward the **\$75+ complimentary shipping** threshold.
 - **Editorial Brand Experience:** Custom typography, mood-based category navigation (_Color Play_, _Slow Down_, _Set the Mood_), and responsive layouts optimized for mobile, tablet, and desktop viewports.
 - **Accessible & Resilient UI:** Semantic HTML structure, keyboard-friendly navigation, and strict TypeScript type safety across components and product data.
+  -- **Newsletter Confirmation Flow:** Footer email sign-up triggers an editorial HTML confirmation via EmailJS, with graceful demo/fallback handling when env vars are omitted.
 
 ---
 
@@ -64,7 +62,7 @@ A responsive, editorial beauty e-commerce web application built with **Next.js**
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com
+   git clone https://github.com/sarahnessa/ecommerce-beauty-app.git
    cd ecommerce-beauty-app
    ```
 
@@ -115,6 +113,7 @@ npx playwright test --ui
 - [ ] Add live category filtering and sorting (by price, bestseller, and skin concern)
 - [ ] Integrate product detail modals with ingredient lists and usage rituals
 - [ ] Connect checkout flow to Stripe test mode
+- [x] Add Footer newsletter confirmation emails via EmailJS
 
 ---
 

@@ -10,6 +10,14 @@ import {
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+const { sendNewsletterConfirmationMock } = vi.hoisted(() => ({
+  sendNewsletterConfirmationMock: vi.fn(),
+}));
+
+vi.mock('./services/newsletterConfirmationEmail', () => ({
+  sendNewsletterConfirmation: sendNewsletterConfirmationMock,
+}));
+
 import App from './page';
 
 class ImmediateIntersectionObserver implements IntersectionObserver {
@@ -461,6 +469,7 @@ describe('storefront accessibility and keyboard interactions', () => {
 
   it('submits the newsletter form and clears its status when edited', async () => {
     const user = userEvent.setup();
+    sendNewsletterConfirmationMock.mockResolvedValue({ mode: 'sent' });
     render(<App />);
 
     const emailInput = screen.getByLabelText('Email address');
@@ -469,10 +478,56 @@ describe('storefront accessibility and keyboard interactions', () => {
     await user.click(screen.getByRole('button', { name: 'Join newsletter' }));
 
     expect((await screen.findByRole('status')).textContent).toBe(
-      'Thanks for joining our newsletter.'
+      'Thanks for joining our newsletter. A confirmation email is on its way to reader@example.com.'
     );
+    expect(sendNewsletterConfirmationMock).toHaveBeenCalledWith({
+      email: 'reader@example.com',
+    });
     await user.type(emailInput, 'm');
     expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('shows a demo note after a demo-mode newsletter confirmation', async () => {
+    const user = userEvent.setup();
+    sendNewsletterConfirmationMock.mockResolvedValue({ mode: 'demo' });
+    render(<App />);
+
+    await user.type(
+      screen.getByLabelText('Email address'),
+      'reader@example.com'
+    );
+    await user.click(screen.getByRole('button', { name: 'Join newsletter' }));
+
+    expect(await screen.findByRole('status')).toHaveProperty(
+      'textContent',
+      'This demo simulated the confirmation; no email was sent and no subscription was saved.'
+    );
+  });
+
+  it('prevents duplicate newsletter submissions while sending', async () => {
+    const user = userEvent.setup();
+    let resolveConfirmation: ((result: { mode: 'sent' }) => void) | undefined;
+    sendNewsletterConfirmationMock.mockImplementation(
+      () =>
+        new Promise<{ mode: 'sent' }>((resolve) => {
+          resolveConfirmation = resolve;
+        })
+    );
+    render(<App />);
+
+    await user.type(
+      screen.getByLabelText('Email address'),
+      'reader@example.com'
+    );
+    const submitButton = screen.getByRole('button', {
+      name: 'Join newsletter',
+    });
+    await user.click(submitButton);
+    await user.click(submitButton);
+
+    expect(sendNewsletterConfirmationMock).toHaveBeenCalledTimes(1);
+    expect(submitButton).toHaveProperty('disabled', true);
+    resolveConfirmation?.({ mode: 'sent' });
   });
 
   it('closes the mobile menu and cart drawer with Escape', async () => {

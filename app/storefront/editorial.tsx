@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Action, Heading, Icon, NavLink } from './shared';
+import { sendNewsletterConfirmation } from '../services/newsletterConfirmationEmail';
 
 import aboutImg from '../../public/about-image.jpg';
 import skincareProductImg from '../../public/products/skincare.svg';
@@ -468,40 +469,106 @@ export function ContactPage() {
 }
 
 export function Footer({ onNavigate }: { onNavigate: (page: string) => void }) {
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
+  const [newsletterError, setNewsletterError] = useState('');
+  const [newsletterMode, setNewsletterMode] = useState<'sent' | 'demo' | null>(
+    null
+  );
+  const newsletterSubmissionRef = useRef(false);
+
+  async function submitNewsletter(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (newsletterSubmissionRef.current) return;
+
+    const emailInput = event.currentTarget.elements.namedItem('footer_email');
+    if (
+      !(emailInput instanceof HTMLInputElement) ||
+      !emailInput.checkValidity()
+    ) {
+      setNewsletterError('Enter a valid email address and try again.');
+      if (emailInput instanceof HTMLInputElement) emailInput.reportValidity();
+      return;
+    }
+
+    newsletterSubmissionRef.current = true;
+    setNewsletterSubmitting(true);
+    setNewsletterError('');
+    setNewsletterMode(null);
+    try {
+      const result = await sendNewsletterConfirmation({
+        email: emailInput.value,
+      });
+      setNewsletterMode(result.mode);
+    } catch (error) {
+      setNewsletterError(
+        error instanceof Error
+          ? error.message
+          : 'We couldn’t send your confirmation email. Please try again.'
+      );
+    } finally {
+      newsletterSubmissionRef.current = false;
+      setNewsletterSubmitting(false);
+    }
+  }
 
   return (
     <footer className="footer">
       <div className="footer-main">
         <div className="newsletter">
           <p className="kicker">Notes from Daze & Dewy</p>
-          <Heading className="footer-heading">
+          <Heading className="footer-heading mb-8">
             Beautiful things,
             <br />
             thoughtfully shared.
           </Heading>
           <p>New arrivals, rituals, and studio happenings—sent occasionally.</p>
-          <form
-            className="email-field"
-            onSubmit={(event: FormEvent<HTMLFormElement>) => {
-              event.preventDefault();
-              setNewsletterSubmitted(true);
-            }}
-          >
+          <form className="email-field" onSubmit={submitNewsletter}>
             <input
               name="footer_email"
               type="email"
               aria-label="Email address"
+              aria-describedby={
+                newsletterError ? 'newsletter-error' : undefined
+              }
+              aria-invalid={newsletterError ? true : undefined}
               placeholder="Your email address"
               required
-              onChange={() => setNewsletterSubmitted(false)}
+              value={newsletterEmail}
+              disabled={newsletterSubmitting}
+              onChange={(event) => {
+                setNewsletterEmail(event.currentTarget.value);
+                setNewsletterError('');
+                setNewsletterMode(null);
+              }}
             />
-            <Action type="submit" ariaLabel="Join newsletter">
-              <Icon name="arrow" />
+            <Action
+              type="submit"
+              ariaLabel={
+                newsletterSubmitting
+                  ? 'Sending confirmation'
+                  : 'Join newsletter'
+              }
+              disabled={newsletterSubmitting}
+            >
+              {newsletterSubmitting ? '…' : <Icon name="arrow" />}
             </Action>
           </form>
-          {newsletterSubmitted && (
-            <p role="status">Thanks for joining our newsletter.</p>
+          {newsletterError && (
+            <p
+              id="newsletter-error"
+              className="newsletter-feedback"
+              role="alert"
+            >
+              {newsletterError}
+            </p>
+          )}
+          {newsletterMode && (
+            <p className="newsletter-feedback" role="status">
+              {newsletterMode === 'demo'
+                ? 'This demo simulated the confirmation; no email was sent and no subscription was saved.'
+                : `Thanks for joining our newsletter. A confirmation email is on its way to ${newsletterEmail.trim()}.`}
+            </p>
           )}
         </div>
         <div className="footer-links">

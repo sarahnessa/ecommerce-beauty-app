@@ -2689,6 +2689,7 @@ html {
 .contact-form select:focus,
 .contact-form textarea:focus {
   border-color: var(--raspberry-sorbet);
+  background: transparent;
 }
 
 .form-submit,
@@ -3199,9 +3200,9 @@ html {
 
 .newsletter > p:not(.kicker) {
   max-width: 410px;
-  color: var(--cherry-blossom);
+  color: var(--coconut-milk);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.5;
   margin-top: 6px;
 }
@@ -3209,7 +3210,7 @@ html {
 .email-field {
   display: flex;
   align-items: center;
-  margin-top: 30px;
+  margin-top: 10px;
   border-bottom: 2px solid rgba(241, 235, 228, 0.5);
   min-height: 48px;
 }
@@ -3220,10 +3221,9 @@ html {
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--coconut-milk);
-  font: inherit;
+  color: var(--palm-leaf);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   vertical-align: top;
 }
 
@@ -3236,15 +3236,29 @@ html {
   justify-content: center;
 }
 
+.email-field button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.newsletter > p.newsletter-feedback {
+  max-width: 440px;
+  margin: 12px 0 0;
+  color: var(--palm-leaf);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .email-field input::placeholder {
-  color: var(--cherry-blossom);
-  font-weight: 800;
+  color: var(--palm-leaf);
+  font-weight: 700;
 }
 
 .email-field input:-webkit-autofill,
 .email-field input:-webkit-autofill:hover,
 .email-field input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--coconut-milk);
+  -webkit-text-fill-color: var(--palm-leaf);
   transition: background-color 9999s ease-in-out 0s;
 }
 
@@ -3310,7 +3324,7 @@ html {
   justify-content: space-between;
   padding-top: 18px;
   border-top: 1px solid rgba(241, 235, 228, 0.25);
-  color: var(--cherry-blossom);
+  color: var(--coconut-milk);
   font-size: 15px;
   letter-spacing: 0.14em;
 }
