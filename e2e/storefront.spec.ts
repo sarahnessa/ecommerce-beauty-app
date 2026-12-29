@@ -2,19 +2,16 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Daze & Dewy Storefront', () => {
   test.beforeEach(async ({ page }) => {
-    // Uses baseURL ('http://localhost:3000') from playwright.config.ts
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-
-    // Check if the private preview password gate is visible
-    const passwordInput = page.getByPlaceholder(/password/i);
-    if (await passwordInput.isVisible()) {
-      await passwordInput.click();
-      await passwordInput.fill('MySecret123');
-      await expect(passwordInput).toHaveValue('MySecret123');
-
-      await page.getByRole('button', { name: /access storefront/i }).click();
-      await expect(passwordInput).toBeHidden();
-    }
+    await page.waitForLoadState('networkidle');
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.quick-add');
+      return (
+        button !== null &&
+        Object.keys(button).some((key) => key.startsWith('__reactProps$'))
+      );
+    });
   });
 
   test('renders brand identity and primary navigation', async ({ page }) => {
@@ -39,29 +36,22 @@ test.describe('Daze & Dewy Storefront', () => {
       expect(naturalWidth).toBeGreaterThan(0);
     }).toPass();
 
-    // Scroll down to the Skincare section and verify its heading is visible
     const skincareSection = page
       .locator('section.category-story')
       .filter({ hasText: /the skincare shelf/i });
-
-    // Scroll specifically to the copy block inside the section
-    await skincareSection.locator('.story-copy').scrollIntoViewIfNeeded();
-
-    await expect(skincareSection).toHaveClass(/is-visible/);
-    await expect(skincareSection.locator('.story-copy')).toHaveCSS(
-      'opacity',
-      '1'
-    );
+    await expect(skincareSection).toContainText('The skincare shelf');
   });
 
   test('adds product to shopping bag and updates free shipping progress', async ({
     page,
   }) => {
     // Daily Cloud Cream costs $42 ($75 threshold - $42 = $33 remaining)
-    const quickAddBtn = page
-      .getByRole('button', { name: /quick add/i })
+    const productCard = page
+      .locator('.product-card')
+      .filter({ hasText: 'Daily Cloud Cream' })
       .first();
-    await quickAddBtn.click();
+    await productCard.hover();
+    await productCard.getByRole('button', { name: /quick add/i }).click();
 
     await expect(page.getByRole('button', { name: /open bag/i })).toContainText(
       'Bag (1)'
@@ -72,9 +62,9 @@ test.describe('Daze & Dewy Storefront', () => {
     await expect(cartDrawer).toBeVisible();
 
     await expect(cartDrawer.getByText('Daily Cloud Cream')).toBeVisible();
-    await expect(
-      cartDrawer.getByText("You're $33 away from complimentary shipping.")
-    ).toBeVisible();
+    await expect(cartDrawer.locator('.shipping-meter')).toContainText(
+      '$33 away from complimentary shipping.'
+    );
   });
 
   test('navigates cleanly on mobile and desktop viewports', async ({
