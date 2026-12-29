@@ -267,9 +267,16 @@ export function AboutPage({
         <div className="about-title-block">
           <p className="kicker">This is Daze & Dewy</p>
           <Heading as="page" className="page-title">
-            Beauty should feel
-            <br />
-            like <em>you.</em>
+            <span className="about-title-desktop-copy">
+              Beauty should feel
+              <br />
+              like <em>you.</em>
+            </span>
+            <span className="about-title-mobile-copy">
+              Beauty should
+              <br />
+              feel like <em>you.</em>
+            </span>
           </Heading>
         </div>
         <div className="about-image-stage">
@@ -329,7 +336,10 @@ export function AboutPage({
           <p>Fewer products. Better choices. Each one tried and truly loved.</p>
         </div>
         <div>
-          <Heading as="subsection">Beauty, your way</Heading>
+          <Heading as="subsection">
+            Beauty,
+            <br className="values-heading-break" /> your way
+          </Heading>
           <p>No rules, no fixing. Just tools for expression and daily care.</p>
         </div>
         <div>
