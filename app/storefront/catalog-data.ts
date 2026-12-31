@@ -242,7 +242,10 @@ const productDetails: Record<
         'Apply a nourishing lip balm.',
       ],
     },
-    variants: [{ id: 'standard', label: 'Standard', price: 28 }],
+    variants: [
+      { id: 'mini-3g', label: '3 g (Mini)', price: 18 },
+      { id: 'full-6g', label: '6 g (Full size)', price: 28 },
+    ],
   },
   3: {
     concerns: ['Dehydration', 'Dullness'],
@@ -272,7 +275,10 @@ const productDetails: Record<
         'Follow with a slow body massage.',
       ],
     },
-    variants: [{ id: 'set', label: 'Ritual set', price: 64 }],
+    variants: [
+      { id: 'duo-set', label: 'Discovery set', price: 38 },
+      { id: 'ritual-set', label: 'Ritual set', price: 64 },
+    ],
   },
   5: {
     concerns: ['Relaxation'],
@@ -288,6 +294,144 @@ const productDetails: Record<
       ],
     },
     variants: [{ id: '220g', label: '220 g', price: 46 }],
+  },
+  6: {
+    concerns: ['Dryness', 'Sensitivity'],
+    ingredients: ['Ceramides', 'Colloidal oat', 'Squalane'],
+    rituals: {
+      am: ['Tap a small amount over dry patches.', 'Follow with SPF.'],
+      pm: ['Press a thicker layer onto chapped areas overnight.'],
+    },
+    variants: [
+      { id: '30ml', label: '30 ml', price: 26 },
+      { id: '75ml', label: '75 ml', price: 39 },
+      { id: '150ml', label: '150 ml', price: 58 },
+    ],
+  },
+  9: {
+    concerns: ['Dryness', 'Comfort'],
+    ingredients: ['Glycerin', 'Shea butter', 'Vanilla bean extract'],
+    rituals: {
+      am: ['Lather onto wet skin and rinse thoroughly.'],
+      pm: ['Massage over damp skin to unwind, then rinse.'],
+    },
+    variants: [
+      { id: '250ml', label: '250 ml', price: 24 },
+      { id: '500ml', label: '500 ml', price: 36 },
+      { id: '1000ml-refill', label: '1 L Refill pouch', price: 56 },
+    ],
+  },
+  10: {
+    concerns: ['Dryness', 'Comfort'],
+    ingredients: ['Glycerin', 'Shea butter', 'Jojoba oil'],
+    rituals: {
+      am: ['Smooth over legs, arms, and shoulders after showering.'],
+      pm: ['Reapply to elbows, knees, and shins before bed.'],
+    },
+    variants: [
+      { id: '100ml', label: '100 ml (Travel)', price: 18 },
+      { id: '250ml', label: '250 ml', price: 38 },
+      { id: '500ml', label: '500 ml', price: 58 },
+    ],
+  },
+  11: {
+    concerns: ['Comfort'],
+    ingredients: ['Arrowroot powder', 'Coconut oil', 'Magnesium hydroxide'],
+    rituals: {
+      am: ['Glide 2–3 swipes over clean, dry underarms.'],
+      pm: ['Optional: reapply after evening workouts or showers.'],
+    },
+    variants: [
+      { id: '35g', label: '35 g (Mini)', price: 14 },
+      { id: '75g', label: '75 g', price: 24 },
+    ],
+  },
+  12: {
+    concerns: ['Comfort', 'Relaxation'],
+    ingredients: ['Glycerin', 'Aloe leaf juice', 'Chamomile water'],
+    rituals: {
+      am: ['Mist lightly over pulse points, hair, or clothing.'],
+      pm: ['Spray over linens or shoulders for a soft finish.'],
+    },
+    variants: [
+      { id: '50ml', label: '50 ml (Travel)', price: 22 },
+      { id: '150ml', label: '150 ml', price: 42 },
+      { id: '250ml', label: '250 ml', price: 58 },
+    ],
+  },
+  13: {
+    concerns: ['Dryness', 'Sensitivity'],
+    ingredients: ['Shea butter', 'Glycerin', 'Marshmallow root extract'],
+    rituals: {
+      am: ['Massage a pea-sized amount into hands and cuticles.'],
+      pm: ['Apply generously before sleep and let absorb.'],
+    },
+    variants: [
+      { id: '30ml', label: '30 ml (Pocket)', price: 14 },
+      { id: '75ml', label: '75 ml', price: 22 },
+    ],
+  },
+  14: {
+    concerns: ['Dryness', 'Comfort'],
+    ingredients: ['Fine sugar', 'Sweet almond oil', 'Shea butter'],
+    rituals: {
+      am: ['Buff gently in circular motions once or twice a week.'],
+      pm: ['Use on damp skin before rinsing, then moisturize.'],
+    },
+    variants: [
+      { id: '150g', label: '150 g', price: 20 },
+      { id: '300g', label: '300 g', price: 32 },
+      { id: '500g', label: '500 g', price: 46 },
+    ],
+  },
+  15: {
+    concerns: ['Dryness', 'Sensitivity'],
+    ingredients: ['Squalane', 'Niacinamide', 'Ceramides'],
+    rituals: {
+      am: ['Smooth over face and neck; finish with sunscreen.'],
+      pm: ['Layer over hydrating serum for extra cushion.'],
+    },
+    variants: [
+      { id: '30ml', label: '30 ml', price: 28 },
+      { id: '50ml', label: '50 ml', price: 42 },
+    ],
+  },
+  16: {
+    concerns: ['Dryness', 'Comfort'],
+    ingredients: ['Olive oil saponified', 'Shea butter', 'Kaolin clay'],
+    rituals: {
+      am: ['Work into a creamy lather between hands and rinse.'],
+      pm: ['Store on a draining soap dish between uses.'],
+    },
+    variants: [
+      { id: '100g', label: '100 g', price: 18 },
+      { id: '300g-trio', label: '3 × 100 g Trio', price: 46 },
+    ],
+  },
+  17: {
+    concerns: ['Dryness', 'Dullness'],
+    ingredients: ['Squalane', 'Rosehip oil', 'Vitamin E'],
+    rituals: {
+      am: ['Warm a few drops in palms and press onto slightly damp skin.'],
+      pm: ['Massage over legs and collarbones after bathing.'],
+    },
+    variants: [
+      { id: '50ml', label: '50 ml (Travel)', price: 24 },
+      { id: '100ml', label: '100 ml', price: 38 },
+      { id: '200ml', label: '200 ml', price: 62 },
+    ],
+  },
+  18: {
+    concerns: ['Dryness', 'Comfort'],
+    ingredients: ['Glycerin', 'Panthenol', 'Oat amino acids'],
+    rituals: {
+      am: ['Massage over damp skin and rinse with lukewarm water.'],
+      pm: ['Use as a gentle, non-stripping daily wash.'],
+    },
+    variants: [
+      { id: '250ml', label: '250 ml', price: 26 },
+      { id: '500ml', label: '500 ml', price: 40 },
+    ],
   },
 };
 

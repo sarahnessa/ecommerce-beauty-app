@@ -5,9 +5,9 @@ describe('sendNewsletterConfirmation', () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
-    vi.stubEnv('NEXT_PUBLIC_EMAILJS_SERVICE_ID', 'service-test');
-    vi.stubEnv('NEXT_PUBLIC_EMAILJS_TEMPLATE_ID', 'template-test');
-    vi.stubEnv('NEXT_PUBLIC_EMAILJS_PUBLIC_KEY', 'public-test');
+    vi.stubEnv('EMAILJS_SERVICE_ID', 'service-test');
+    vi.stubEnv('EMAILJS_TEMPLATE_ID', 'template-test');
+    vi.stubEnv('EMAILJS_PUBLIC_KEY', 'public-test');
     fetchMock.mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetchMock);
   });

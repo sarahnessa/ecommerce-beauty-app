@@ -554,6 +554,13 @@ export function Footer({ onNavigate }: { onNavigate: (page: string) => void }) {
               {newsletterSubmitting ? '…' : <Icon name="arrow" />}
             </Action>
           </form>
+          <p className="newsletter-demo-note">
+            Demo storefront—this sends a{' '}
+            <strong>
+              <em>simulated confirmation email only</em>
+            </strong>
+            , with no real subscription or scheduled mailings.
+          </p>
           {newsletterError && (
             <p
               id="newsletter-error"

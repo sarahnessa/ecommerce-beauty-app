@@ -19,7 +19,7 @@
   --almond-cream: #dfd2c3;
 
   --raspberry-sorbet: #be204f;
-  --splish-splash: #46c6d7;
+  --splish-splash: #2db4c7;
   --fresh-lavender: #bcacdd;
   --berry-pop-label: #c60036;
   --raspberry-sorbet-label: #fbe6ed;
@@ -3206,10 +3206,20 @@ html {
   opacity: 0.6;
 }
 
+.newsletter > p.newsletter-demo-note {
+  max-width: 440px;
+  margin: 10px 0 0;
+  color: color-mix(in srgb, var(--coconut-milk) 82%, transparent);
+  font-size: 13px;
+  color: var(--palm-leaf);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 .newsletter > p.newsletter-feedback {
   max-width: 440px;
   margin: 12px 0 0;
-  color: var(--palm-leaf);
+  color: var(--coconut-milk);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
@@ -4075,21 +4085,23 @@ html {
   }
 }
 
-@media (min-width: 701px) and (max-width: 1036px) {
+@media (min-width: 701px) and (max-width: 1060px) {
+  .product-purchase-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
   .product-purchase-row.has-variants {
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 8px 10px;
+    gap: 10px;
   }
 
   .product-purchase-row.has-variants .product-add-button {
     grid-column: 1 / -1;
     justify-content: center;
-    margin-top: 10px;
-  }
-
-  .product-variant-inline,
-  .product-variant-inline select {
-    min-width: 0;
+    margin-top: 2px;
   }
 }
 
