@@ -127,6 +127,7 @@ describe('storefront accessibility and keyboard interactions', () => {
     vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV', 'preview');
     vi.stubEnv('NEXT_PUBLIC_PREVIEW_PASSWORD', 'test-preview-password');
     window.sessionStorage.setItem('site_unlocked', 'true');
+    window.localStorage.clear();
     window.location.hash = '';
   });
 
@@ -166,6 +167,39 @@ describe('storefront accessibility and keyboard interactions', () => {
     expect(
       screen.queryByRole('heading', { name: 'Daily Cloud Cream' })
     ).toBeNull();
+  });
+
+  it('filters by concern, keeps filters in the URL, and resets empty results', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('link', { name: 'Shop' }));
+    await screen.findByRole('heading', { name: 'All beauty' });
+
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by skin concern' }),
+      'Tension'
+    );
+    expect(
+      await screen.findByRole('heading', { name: 'Smooth Stone Tool' })
+    ).toBeTruthy();
+    expect(new URLSearchParams(window.location.search).get('concern')).toBe(
+      'Tension'
+    );
+
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by category' }),
+      'Makeup'
+    );
+    expect(await screen.findByRole('status')).toBeTruthy();
+    await user.click(
+      within(screen.getByRole('status')).getByRole('button', {
+        name: 'Reset filters',
+      })
+    );
+    expect(
+      await screen.findByRole('heading', { name: 'Daily Cloud Cream' })
+    ).toBeTruthy();
+    expect(window.location.search).toBe('');
   });
 
   it('supports keyboard selection in search suggestions', async () => {
@@ -333,6 +367,44 @@ describe('storefront accessibility and keyboard interactions', () => {
     expect(within(cart).getByText('$84.00')).toBeTruthy();
   });
 
+  it('opens ingredient and ritual details in a keyboard-dismissible dialog and restores focus', async () => {
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      configurable: true,
+      value() {
+        this.setAttribute('open', '');
+      },
+    });
+    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+      configurable: true,
+      value() {
+        this.removeAttribute('open');
+      },
+    });
+    const user = userEvent.setup();
+    render(<App />);
+    const trigger = await screen.findByRole('button', {
+      name: 'Quick view Daily Cloud Cream',
+    });
+    await user.click(trigger);
+    const details = await screen.findByRole('dialog', {
+      name: 'Daily Cloud Cream',
+    });
+    expect(within(details).getByText('Ceramides')).toBeTruthy();
+    expect(
+      within(details).getByText('Press over face and neck after serum.')
+    ).toBeTruthy();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(
+      'Close product details'
+    );
+    await user.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('dialog', { name: 'Daily Cloud Cream' })
+      ).toBeNull()
+    );
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it.each([
     {
       productId: 1,
@@ -407,8 +479,10 @@ describe('storefront accessibility and keyboard interactions', () => {
     }
   );
 
-  it('completes checkout and payment after switching shipping methods', async () => {
+  it('starts hosted Stripe Test Mode checkout without collecting card details', async () => {
     const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal('fetch', fetchMock);
     render(<App />);
 
     await user.click(
@@ -418,53 +492,37 @@ describe('storefront accessibility and keyboard interactions', () => {
       await screen.findByRole('button', { name: 'Add to bag · $42.00' })
     );
     await user.click(screen.getByRole('button', { name: 'Checkout' }));
-
     await screen.findByRole('heading', { name: 'Checkout' });
     await user.type(
       within(screen.getByRole('main')).getByLabelText('Email address'),
       'shopper@example.com'
     );
-    await user.type(screen.getByLabelText('First name'), 'Jamie');
-    await user.type(screen.getByLabelText('Last name'), 'Taylor');
-    await user.type(screen.getByLabelText('Address'), '123 Main Street');
-    await user.type(screen.getByLabelText('City'), 'Savannah');
-    await user.type(screen.getByLabelText('Postal code'), '31401');
-    await user.selectOptions(
-      screen.getByLabelText('Country or region'),
-      'United States'
-    );
 
-    const standardShipping = screen.getByRole('radio', {
-      name: /Standard shipping/,
-    });
     const expeditedShipping = screen.getByRole('radio', {
       name: /Expedited shipping/,
     });
-    expect(standardShipping).toHaveProperty('checked', true);
     await user.click(expeditedShipping);
-    expect(expeditedShipping).toHaveProperty('checked', true);
-    await user.click(standardShipping);
-    expect(standardShipping).toHaveProperty('checked', true);
-    await user.click(expeditedShipping);
-    expect(expeditedShipping).toHaveProperty('checked', true);
-
     await user.click(
-      screen.getByRole('button', { name: /Continue to payment/ })
+      screen.getByRole('button', { name: /Continue to Stripe Test Checkout/ })
     );
-    await screen.findByRole('heading', { name: 'Payment' });
-    expect(screen.getByText('FedEx expedited')).toBeTruthy();
-    await user.type(screen.getByLabelText('Name on card'), 'Jamie Taylor');
-    await user.type(screen.getByLabelText('Card number'), '4242424242424242');
-    await user.type(screen.getByLabelText('Expiration date'), '12/30');
-    await user.type(screen.getByLabelText('Security code'), '123');
 
-    await user.click(screen.getByRole('button', { name: 'Pay $60.00' }));
-    expect(
-      await screen.findByRole('heading', {
-        name: 'A little joy is on its way.',
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'Test checkout could not be started. Please try again.'
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/checkout/session',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({
+          email: 'shopper@example.com',
+          shipping: 'expedited',
+          items: [{ productId: 1, variantId: '50ml', quantity: 1 }],
+        }),
       })
-    ).toBeTruthy();
-    expect(screen.getByText('shopper@example.com')).toBeTruthy();
+    );
+    expect(screen.getByText('4242 4242 4242 4242')).toBeTruthy();
+    expect(screen.getByText('4000 0000 0000 0002')).toBeTruthy();
+    expect(screen.queryByLabelText('Card number')).toBeNull();
   });
 
   it('submits the newsletter form and clears its status when edited', async () => {

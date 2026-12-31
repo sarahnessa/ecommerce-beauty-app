@@ -10,14 +10,10 @@ import {
   getSessionUnlockSnapshot,
   getServerSessionUnlockSnapshot,
 } from './storefront/shared';
-import type {
-  CartItem,
-  OrderDetails,
-  Product,
-  ShippingMethod,
-} from './storefront/shared';
+import type { CartItem, Product, ShippingMethod } from './storefront/shared';
 import { Footer } from './storefront/editorial';
 import { Header, Home } from './storefront/catalog';
+import { BAG_CLEARED_EVENT, loadBag, saveBag } from './storefront/bag-storage';
 
 const AboutPage = dynamic(() =>
   import('./storefront/editorial').then((m) => m.AboutPage)
@@ -46,12 +42,6 @@ const CartDrawer = dynamic(
 const CheckoutPage = dynamic(() =>
   import('./storefront/commerce').then((m) => m.CheckoutPage)
 );
-const PaymentPage = dynamic(() =>
-  import('./storefront/commerce').then((m) => m.PaymentPage)
-);
-const OrderConfirmationPage = dynamic(() =>
-  import('./storefront/commerce').then((m) => m.OrderConfirmationPage)
-);
 
 export default function App() {
   const isVercelEnv =
@@ -71,12 +61,7 @@ export default function App() {
   const [page, setPage] = useState('home');
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [checkoutEmail, setCheckoutEmail] = useState('');
-  const [checkoutShipping, setCheckoutShipping] =
-    useState<ShippingMethod>('standard');
-  const [confirmedOrder, setConfirmedOrder] = useState<OrderDetails | null>(
-    null
-  );
+  const [cartHydrated, setCartHydrated] = useState(false);
 
   useEffect(() => {
     const onHash = () => setPage(window.location.hash.slice(1) || 'home');
@@ -88,6 +73,26 @@ export default function App() {
       window.removeEventListener('popstate', onHash);
     };
   }, []);
+
+  useEffect(() => {
+    const hydrateTimer = window.setTimeout(() => {
+      setCart(loadBag(window.localStorage));
+      setCartHydrated(true);
+    }, 0);
+    const clearBag = () => setCart([]);
+    const syncBag = () => setCart(loadBag(window.localStorage));
+    window.addEventListener(BAG_CLEARED_EVENT, clearBag);
+    window.addEventListener('storage', syncBag);
+    return () => {
+      window.clearTimeout(hydrateTimer);
+      window.removeEventListener(BAG_CLEARED_EVENT, clearBag);
+      window.removeEventListener('storage', syncBag);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (cartHydrated) saveBag(window.localStorage, cart);
+  }, [cart, cartHydrated]);
 
   const handlePasswordSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -133,7 +138,7 @@ export default function App() {
                 type="password"
                 placeholder="Enter password"
                 value={passwordInput}
-                autoComplete="current-password"
+                autoComplete="username"
                 onChange={(e) => {
                   setPasswordInput(e.target.value);
                   setErrorMessage('');
@@ -182,63 +187,91 @@ export default function App() {
     navigate(`search:${encodeURIComponent(query)}`);
   }
 
-  function addToCart(product: Product, quantity = 1) {
+  function addToCart(
+    product: Product,
+    quantity = 1,
+    variantId = product.variants.find((item) => item.price === product.price)
+      ?.id ??
+      product.variants[0]?.id ??
+      'standard'
+  ) {
+    const variant =
+      product.variants.find((item) => item.id === variantId) ??
+      product.variants[0];
+    const itemPrice = variant?.price ?? product.price;
+    const variantLabel = variant?.label ?? 'Standard';
     setCart((current) => {
-      const found = current.find((item) => item.id === product.id);
+      const found = current.find(
+        (item) => item.id === product.id && item.variantId === variantId
+      );
       return found
         ? current.map((item) =>
-            item.id === product.id
+            item.id === product.id && item.variantId === variantId
               ? { ...item, quantity: item.quantity + quantity }
               : item
           )
-        : [...current, { ...product, quantity }];
+        : [
+            ...current,
+            { ...product, price: itemPrice, quantity, variantId, variantLabel },
+          ];
     });
     setCartOpen(true);
   }
 
-  function changeQuantity(id: number, change: number) {
+  function changeQuantity(cartItem: CartItem, change: number) {
     setCart((current) =>
       current
         .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity + change } : item
+          item.id === cartItem.id && item.variantId === cartItem.variantId
+            ? { ...item, quantity: item.quantity + change }
+            : item
         )
         .filter((item) => item.quantity > 0)
     );
   }
 
   function addCheckoutSuggestion(product: Product) {
-    setCart((current) => {
-      const found = current.find((item) => item.id === product.id);
-      return found
-        ? current.map((item) =>
-            item.id === product.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          )
-        : [...current, { ...product, quantity: 1 }];
-    });
+    const variant =
+      product.variants.find((item) => item.price === product.price) ??
+      product.variants[0];
+    if (variant) addToCart(product, 1, variant.id);
   }
 
-  function completeOrder() {
-    const deliveryDate = new Date();
-    let businessDays = checkoutShipping === 'expedited' ? 3 : 7;
-    while (businessDays > 0) {
-      deliveryDate.setDate(deliveryDate.getDate() + 1);
-      if (deliveryDate.getDay() !== 0 && deliveryDate.getDay() !== 6)
-        businessDays -= 1;
-    }
-    setConfirmedOrder({
-      email: checkoutEmail,
-      shipping: checkoutShipping,
-      orderNumber: `DD-${Date.now().toString().slice(-8)}`,
-      estimatedDelivery: deliveryDate.toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
+  async function startTestCheckout(email: string, shipping: ShippingMethod) {
+    if (!cart.length) throw new Error('The bag is empty.');
+    const checkoutEndpoint =
+      process.env.NEXT_PUBLIC_CHECKOUT_API_URL || '/api/checkout/session/';
+    const response = await fetch(checkoutEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        shipping,
+        items: cart.map((item) => ({
+          productId: item.id,
+          variantId: item.variantId,
+          quantity: item.quantity,
+        })),
       }),
     });
-    setCart([]);
-    navigate('confirmation');
+    if (!response.ok) throw new Error('Test checkout is unavailable.');
+    const result: unknown = await response.json();
+    if (
+      !result ||
+      typeof result !== 'object' ||
+      !('url' in result) ||
+      typeof result.url !== 'string'
+    ) {
+      throw new Error('Test checkout is unavailable.');
+    }
+    const checkoutUrl = new URL(result.url);
+    if (
+      checkoutUrl.protocol !== 'https:' ||
+      checkoutUrl.hostname !== 'checkout.stripe.com'
+    ) {
+      throw new Error('Test checkout is unavailable.');
+    }
+    window.location.assign(checkoutUrl.toString());
   }
 
   let content;
@@ -253,27 +286,9 @@ export default function App() {
       <CheckoutPage
         items={cart}
         onNavigate={navigate}
-        onContinue={(email, shipping) => {
-          setCheckoutEmail(email);
-          setCheckoutShipping(shipping);
-          navigate('payment');
-        }}
+        onContinue={startTestCheckout}
         onAddSuggestion={addCheckoutSuggestion}
       />
-    );
-  } else if (page === 'payment') {
-    content = (
-      <PaymentPage
-        items={cart}
-        email={checkoutEmail}
-        shipping={checkoutShipping}
-        onNavigate={navigate}
-        onComplete={completeOrder}
-      />
-    );
-  } else if (page === 'confirmation' && confirmedOrder) {
-    content = (
-      <OrderConfirmationPage order={confirmedOrder} onNavigate={navigate} />
     );
   } else if (page === 'blog') {
     content = <BlogPage onNavigate={navigate} />;

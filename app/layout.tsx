@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`h-full antialiased ${dmSans.variable} ${playfairDisplay.variable}`}
     >
       <body className="min-h-full flex flex-col">

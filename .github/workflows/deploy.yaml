@@ -58,10 +58,11 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
 
       - name: Build with Next.js
-        run: npm run build
+        run: ${{ steps.detect-package-manager.outputs.manager }} run build
         env:
           IS_GITHUB_PAGES: 'true'
           NEXT_PUBLIC_BASE_PATH: /ecommerce-beauty-app
+          NEXT_PUBLIC_CHECKOUT_API_URL: ${{ vars.NEXT_PUBLIC_CHECKOUT_API_URL }}
           VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}

@@ -81,7 +81,7 @@ export function Header({
   return (
     <>
       <div className="announcement">
-        Complimentary shipping on orders $75+ · Welcome to Daze & Dewy
+        Demo / Stripe Test Mode · Complimentary shipping on orders $75+
       </div>
       <header className="site-header">
         <Action
@@ -283,7 +283,7 @@ function ProductCard({
   onNavigate,
 }: {
   product: Product;
-  onAdd: (product: Product) => void;
+  onAdd: (product: Product, quantity?: number, variantId?: string) => void;
   onNavigate: (page: string) => void;
 }) {
   return (
@@ -308,7 +308,17 @@ function ProductCard({
             </span>
           )}
         </NavLink>
-        <Action className="quick-add" onClick={() => onAdd(product)}>
+        <Action
+          className="quick-add"
+          onClick={() =>
+            onAdd(
+              product,
+              1,
+              product.variants.find((item) => item.price === product.price)
+                ?.id ?? product.variants[0]?.id
+            )
+          }
+        >
           Quick add <Icon name="plus" size={16} />
         </Action>
       </div>
@@ -343,7 +353,7 @@ function ProductGrid({
   onNavigate,
 }: {
   items: Product[];
-  onAdd: (product: Product) => void;
+  onAdd: (product: Product, quantity?: number, variantId?: string) => void;
   onNavigate: (page: string) => void;
 }) {
   return (
@@ -367,9 +377,33 @@ export function ProductPage({
 }: {
   product: Product;
   onNavigate: (page: string) => void;
-  onAdd: (product: Product, quantity?: number) => void;
+  onAdd: (product: Product, quantity?: number, variantId?: string) => void;
 }) {
   const [quantity, setQuantity] = useState(1);
+  const [variantState, setVariantState] = useState<{
+    productId: Product['id'];
+    variantId: string;
+  }>({
+    productId: product.id,
+    variantId:
+      product.variants.find((item) => item.price === product.price)?.id ??
+      product.variants[0]?.id ??
+      'standard',
+  });
+  const activeVariantId =
+    variantState.productId === product.id
+      ? variantState.variantId
+      : (product.variants.find((item) => item.price === product.price)?.id ??
+        product.variants[0]?.id ??
+        'standard');
+  const activeVariant =
+    product.variants.find((item) => item.id === activeVariantId) ??
+    product.variants[0];
+  const unitPrice = activeVariant?.price ?? product.price;
+  const hasSizes =
+    product.variants.length > 1 &&
+    product.variants.some((item) => item.label.trim().length > 0);
+
   const [galleryState, setGalleryState] = useState<{
     productId: Product['id'];
     view: 'main' | 'detail' | 'note';
@@ -554,28 +588,53 @@ export function ProductPage({
           <p className="product-detail-description">
             {categoryCopy[product.category] || categoryCopy.Skincare}
           </p>
-          <div className="product-purchase-row">
+          <div
+            className={`product-purchase-row${
+              hasSizes ? ' has-variants' : ' no-variants'
+            }`}
+          >
             <div className="product-quantity" aria-label="Quantity">
               <Action
                 ariaLabel="Decrease quantity"
                 onClick={() => setQuantity((value) => Math.max(1, value - 1))}
               >
-                <Icon name="minus" size={14} />
+                <Icon name="minus" size={13} />
               </Action>
               <span aria-live="polite">{quantity}</span>
               <Action
                 ariaLabel="Increase quantity"
                 onClick={() => setQuantity((value) => value + 1)}
               >
-                <Icon name="plus" size={14} />
+                <Icon name="plus" size={13} />
               </Action>
             </div>
+            {hasSizes && (
+              <label className="product-variant-inline">
+                <span className="sr-only">Size</span>
+                <select
+                  aria-label="Size and price"
+                  value={activeVariant?.id ?? ''}
+                  onChange={(event) =>
+                    setVariantState({
+                      productId: product.id,
+                      variantId: event.target.value,
+                    })
+                  }
+                >
+                  {product.variants.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.label} · ${item.price.toFixed(2)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <Action
               className="product-add-button"
-              onClick={() => onAdd(product, quantity)}
+              onClick={() => onAdd(product, quantity, activeVariant?.id)}
             >
-              Add to bag · ${(product.price * quantity).toFixed(2)}
-              <Icon name="bag" size={19} />
+              Add · ${(unitPrice * quantity).toFixed(2)}
+              <Icon name="bag" size={16} />
             </Action>
           </div>
           <p className="product-shipping-note">
@@ -602,6 +661,49 @@ export function ProductPage({
             </details>
             <details>
               <summary>
+                Ingredients &amp; ritual <span>＋</span>
+              </summary>
+              <div className="accordion-ritual-details">
+                <section>
+                  <Heading as="subsection">
+                    INCI &amp; ingredient highlights
+                  </Heading>
+                  <ul className="detail-chip-list">
+                    {product.ingredients.map((ingredient) => (
+                      <li key={ingredient}>{ingredient}</li>
+                    ))}
+                  </ul>
+                </section>
+                <section>
+                  <Heading as="subsection">Skin concerns &amp; rituals</Heading>
+                  <ul className="detail-chip-list">
+                    {product.concerns.map((concern) => (
+                      <li key={concern}>{concern}</li>
+                    ))}
+                  </ul>
+                  <div className="ritual-columns">
+                    <div>
+                      <strong>AM</strong>
+                      <ol>
+                        {product.rituals.am.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div>
+                      <strong>PM</strong>
+                      <ol>
+                        {product.rituals.pm.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </details>
+            <details>
+              <summary>
                 How to enjoy <span>＋</span>
               </summary>
               <p>
@@ -611,7 +713,7 @@ export function ProductPage({
             </details>
             <details>
               <summary>
-                Shipping & returns <span>＋</span>
+                Shipping &amp; returns <span>＋</span>
               </summary>
               <p>
                 Shipping options and return eligibility are shared during
@@ -909,14 +1011,67 @@ export function ShopPage({
   selectedBrand?: string;
   searchQuery?: string;
   onNavigate: (page: string) => void;
-  onAdd: (product: Product) => void;
+  onAdd: (product: Product, quantity?: number, variantId?: string) => void;
 }) {
+  const [categoryFilter, setCategoryFilter] = useState(
+    selected ?? 'All categories'
+  );
+  const [concernFilter, setConcernFilter] = useState('All concerns');
+  const [sortOrder, setSortOrder] = useState('featured');
+  const concerns = Array.from(
+    new Set(products.flatMap((item) => item.concerns))
+  ).sort();
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      setCategoryFilter(params.get('category') ?? selected ?? 'All categories');
+      setConcernFilter(params.get('concern') ?? 'All concerns');
+      setSortOrder(params.get('sort') ?? 'featured');
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [selected]);
+
+  function updateFilter(key: 'category' | 'concern' | 'sort', value: string) {
+    if (key === 'category') setCategoryFilter(value);
+    if (key === 'concern') setConcernFilter(value);
+    if (key === 'sort') setSortOrder(value);
+    const params = new URLSearchParams(window.location.search);
+    const defaultValue =
+      key === 'category'
+        ? 'All categories'
+        : key === 'concern'
+          ? 'All concerns'
+          : 'featured';
+    if (value === defaultValue) params.delete(key);
+    else params.set(key, value);
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
+    );
+  }
+
+  function resetFilters() {
+    setCategoryFilter('All categories');
+    setConcernFilter('All concerns');
+    setSortOrder('featured');
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.hash}`
+    );
+  }
+
   const title =
     selectedBrand ||
     selected ||
     (searchQuery ? 'Search results' : 'All beauty');
   const normalizedSearch = searchQuery?.trim().toLowerCase();
-  const shown = normalizedSearch
+  const matchingProducts = normalizedSearch
     ? products.filter((item) =>
         `${item.name} ${item.brand} ${item.category}`
           .toLowerCase()
@@ -924,11 +1079,33 @@ export function ShopPage({
       )
     : selectedBrand
       ? products.filter((item) => item.brand === selectedBrand)
-      : title === 'All beauty'
-        ? products
-        : title === 'New'
-          ? products.filter((item) => item.badge === 'New')
-          : products.filter((item) => item.category === title);
+      : title === 'New'
+        ? products.filter((item) => item.badge === 'New')
+        : products;
+  const chosenCategory = categoryFilter;
+  const shown = matchingProducts
+    .filter(
+      (item) =>
+        !chosenCategory ||
+        chosenCategory === 'All categories' ||
+        item.category === chosenCategory ||
+        (chosenCategory === 'New' && item.badge === 'New')
+    )
+    .filter(
+      (item) =>
+        concernFilter === 'All concerns' ||
+        item.concerns.includes(concernFilter)
+    )
+    .sort((a, b) => {
+      if (sortOrder === 'price-asc') return a.price - b.price || a.id - b.id;
+      if (sortOrder === 'price-desc') return b.price - a.price || a.id - b.id;
+      if (sortOrder === 'bestseller')
+        return (
+          Number(b.badge === 'Bestseller') - Number(a.badge === 'Bestseller') ||
+          a.id - b.id
+        );
+      return a.id - b.id;
+    });
   return (
     <main className="listing-page">
       <div className="listing-hero">
@@ -966,10 +1143,66 @@ export function ShopPage({
           View all
         </NavLink>
       </div>
+      <div className="shop-filters" aria-label="Product filters">
+        <label>
+          Category
+          <select
+            aria-label="Filter by category"
+            value={categoryFilter}
+            onChange={(event) => updateFilter('category', event.target.value)}
+          >
+            <option>All categories</option>
+            <option>New</option>
+            {categories
+              .filter((category) => category !== 'New')
+              .map((category) => (
+                <option key={category}>{category}</option>
+              ))}
+          </select>
+        </label>
+        <label>
+          Skin concern
+          <select
+            aria-label="Filter by skin concern"
+            value={concernFilter}
+            onChange={(event) => updateFilter('concern', event.target.value)}
+          >
+            <option>All concerns</option>
+            {concerns.map((concern) => (
+              <option key={concern}>{concern}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select
+            aria-label="Sort products"
+            value={sortOrder}
+            onChange={(event) => updateFilter('sort', event.target.value)}
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="bestseller">Bestsellers</option>
+          </select>
+        </label>
+        {(categoryFilter !== 'All categories' ||
+          concernFilter !== 'All concerns' ||
+          sortOrder !== 'featured') && (
+          <button type="button" className="filter-reset" onClick={resetFilters}>
+            Reset filters
+          </button>
+        )}
+      </div>
       {shown.length ? (
         <ProductGrid items={shown} onAdd={onAdd} onNavigate={onNavigate} />
       ) : (
-        <p className="search-empty-state">No products matched that search.</p>
+        <div className="search-empty-state" role="status">
+          <p className="mb-2">No products matched these filters.</p>
+          <button type="button" className="filter-reset" onClick={resetFilters}>
+            Reset filters
+          </button>
+        </div>
       )}
     </main>
   );

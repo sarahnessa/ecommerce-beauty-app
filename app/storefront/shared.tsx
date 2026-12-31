@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import type { Product } from './catalog-data';
 
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
 
@@ -11,203 +12,14 @@ export function withBasePath(path: string): string {
   return `${BASE_PATH}${normalized.startsWith('/') ? normalized : `/${normalized}`}`;
 }
 
-export type Product = {
-  id: number;
-  name: string;
-  brand: string;
-  category: string;
-  price: number;
-  image: string;
-  badge?: string;
+export { products, getShippingCost } from './catalog-data';
+export type { Product, ProductVariant } from './catalog-data';
+export type CartItem = Product & {
+  quantity: number;
+  variantId: string;
+  variantLabel: string;
 };
-export type CartItem = Product & { quantity: number };
-export type ShippingMethod = 'standard' | 'expedited';
-export type OrderDetails = {
-  email: string;
-  shipping: ShippingMethod;
-  orderNumber: string;
-  estimatedDelivery: string;
-};
-
-export function getShippingCost(subtotal: number, method: ShippingMethod) {
-  if (method === 'expedited') return 18;
-  return subtotal >= 75 ? 0 : 6;
-}
-
-export const products: Product[] = [
-  {
-    id: 1,
-    name: 'Daily Cloud Cream',
-    brand: 'Daze & Dewy',
-    category: 'Skincare',
-    price: 42,
-    badge: 'New',
-    image: '/products/skincare.svg',
-  },
-  {
-    id: 2,
-    name: 'Soft Tint Lip Colour',
-    brand: 'Studio Form',
-    category: 'Makeup',
-    price: 28,
-    badge: 'Bestseller',
-    image: '/products/makeup.svg',
-  },
-  {
-    id: 3,
-    name: 'Dew Drop Serum',
-    brand: 'Daze & Dewy',
-    category: 'Skincare',
-    price: 58,
-    image: '/products/serum.svg',
-  },
-  {
-    id: 4,
-    name: 'Bonbon Bath Ritual Set',
-    brand: 'Bonbon Bloom',
-    category: 'Bath & Body',
-    price: 64,
-    badge: 'Exclusive',
-    image: '/products/body.svg',
-  },
-  {
-    id: 5,
-    name: 'Quiet Evening Candle',
-    brand: 'Soft Ritual',
-    category: 'Candles',
-    price: 46,
-    badge: 'New',
-    image: '/products/candle.svg',
-  },
-  {
-    id: 6,
-    name: 'Comfort Skin Balm',
-    brand: 'Daze & Dewy',
-    category: 'Skincare',
-    price: 39,
-    badge: 'New',
-    image: '/products/skincare.svg',
-  },
-  {
-    id: 7,
-    name: 'Daydream Colour Palette',
-    brand: 'Studio Form',
-    category: 'Makeup',
-    price: 36,
-    image: '/products/makeup.svg',
-  },
-  {
-    id: 8,
-    name: 'Smooth Stone Tool',
-    brand: 'Daze & Dewy',
-    category: 'Tools',
-    price: 32,
-    image: '/products/tool.svg',
-  },
-  {
-    id: 9,
-    name: 'Vanilla Taffy Body Wash',
-    brand: 'Bonbon Bloom',
-    category: 'Bath & Body',
-    price: 36,
-    badge: 'Bestseller',
-    image: '/products/body.svg',
-  },
-  {
-    id: 10,
-    name: 'Daily Soft Body Lotion',
-    brand: 'Soft Ritual',
-    category: 'Bath & Body',
-    price: 38,
-    image: '/products/body.svg',
-  },
-  {
-    id: 11,
-    name: 'Everyday Deodorant',
-    brand: 'Soft Ritual',
-    category: 'Bath & Body',
-    price: 24,
-    badge: 'New',
-    image: '/products/body.svg',
-  },
-  {
-    id: 12,
-    name: 'Soft Cloud Body Mist',
-    brand: 'Soft Ritual',
-    category: 'Bath & Body',
-    price: 42,
-    image: '/products/body.svg',
-  },
-  {
-    id: 13,
-    name: 'Marshmallow Melt Hand Cream',
-    brand: 'Bonbon Bloom',
-    category: 'Skincare',
-    price: 22,
-    image: '/products/skincare.svg',
-  },
-  {
-    id: 14,
-    name: 'Polishing Body Scrub',
-    brand: 'Daze & Dewy',
-    category: 'Bath & Body',
-    price: 32,
-    badge: 'Exclusive',
-    image: '/products/body.svg',
-  },
-  {
-    id: 15,
-    name: 'Rich Day Cream',
-    brand: 'Daze & Dewy',
-    category: 'Skincare',
-    price: 28,
-    badge: 'Bestseller',
-    image: '/products/skincare.svg',
-  },
-  {
-    id: 16,
-    name: 'Gentle Cleansing Bar',
-    brand: 'Soft Ritual',
-    category: 'Bath & Body',
-    price: 18,
-    image: '/products/body.svg',
-  },
-  {
-    id: 17,
-    name: 'Glow Body Oil',
-    brand: 'Daze & Dewy',
-    category: 'Bath & Body',
-    price: 38,
-    badge: 'New',
-    image: '/products/serum.svg',
-  },
-  {
-    id: 18,
-    name: 'Gentle Body Cleanser',
-    brand: 'Soft Ritual',
-    category: 'Bath & Body',
-    price: 26,
-    image: '/products/body.svg',
-  },
-  {
-    id: 19,
-    name: 'Sunbeam Candle',
-    brand: 'Wick & Wonder',
-    category: 'Candles',
-    price: 34,
-    image: '/products/candle.svg',
-  },
-  {
-    id: 20,
-    name: 'Evening Candle Set',
-    brand: 'Wick & Wonder',
-    category: 'Candles',
-    price: 58,
-    badge: 'Exclusive',
-    image: '/products/candle.svg',
-  },
-];
-
+export type { ShippingMethod } from './catalog-data';
 export const categories = [
   'New',
   'Skincare',
@@ -370,13 +182,29 @@ export function Heading({
   as = 'section',
   children,
   className = '',
+  id,
 }: {
   as?: 'page' | 'section' | 'subsection';
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   const level = as === 'page' ? 1 : as === 'section' ? 2 : 3;
-  if (level === 1) return <h1 className={className}>{children}</h1>;
-  if (level === 2) return <h2 className={className}>{children}</h2>;
-  return <h3 className={className}>{children}</h3>;
+  if (level === 1)
+    return (
+      <h1 id={id} className={className}>
+        {children}
+      </h1>
+    );
+  if (level === 2)
+    return (
+      <h2 id={id} className={className}>
+        {children}
+      </h2>
+    );
+  return (
+    <h3 id={id} className={className}>
+      {children}
+    </h3>
+  );
 }
